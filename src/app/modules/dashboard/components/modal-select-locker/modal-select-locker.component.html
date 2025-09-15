@@ -1,0 +1,15 @@
+<h2 mat-dialog-title>Seleccione locker</h2>
+<mat-dialog-content class="mat-typography">
+  <div class="grid grid-cols-1">
+    @for (locker of lockers(); track $index) {
+    <a
+      class="bg-neutral-700 w-full border rounded-2xl p-4"
+      [routerLink]="['locker/' + locker.locker_id]"
+      mat-dialog-close
+    >
+      <p class="text-sm">Id:{{ locker.locker_id }}</p>
+      <p class="text-lg">{{ locker.address.toLocaleUpperCase() }}</p>
+    </a>
+    }
+  </div>
+</mat-dialog-content>

@@ -1,0 +1,16 @@
+<div
+  class="grid xs:grid-cols-4 sm:grid-cols-4 md:grid-cols-4 lg:grid-cols-4 xl:grid-cols-4"
+>
+  <div class="col-span-4">
+    <secction [descripcion]="'Dashboard'"> </secction>
+  </div>
+  <div class="col-span-4 p-4">
+    <div
+      class="grid xs:grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-4 gap-4"
+    >
+     <card-resume [card]="cardResume().locker" (onchange)="handlerNavigate($event)"></card-resume>
+     <card-resume [card]="cardResume().movement" (onchange)="handlerNavigate($event)"></card-resume>
+     <card-resume [card]="cardResume().user" (onchange)="handlerNavigate($event)"></card-resume>
+    </div>
+  </div>
+</div>

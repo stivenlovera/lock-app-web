@@ -1,0 +1,31 @@
+<!-- <div>
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <div class="grid">
+        <div>
+          <mat-form-field appearance="outline" [floatLabel]="'always'">
+            <mat-label>Your Label</mat-label>
+            <input matInput placeholder="Placeholder text" />
+          </mat-form-field>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div> -->
+<div class="flex items-center justify-center min-h-screen">
+  <div class="">
+    <mat-card
+      appearance="outlined"
+      class="sm:min-w-[350px] md:min-w-[450px] lg:min-w-[450px] xl:min-w-[450px]"
+    >
+      <mat-card-header>
+        <mat-card-title>
+          <div class="dark:text-white pb-5">Inicia session</div>
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <form-login [login]="login()" (onSubmit)="onSubmit($event)"> </form-login>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

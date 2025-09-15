@@ -1,0 +1,53 @@
+<form action="" [formGroup]="formLogin" class="">
+  <div class="grid grid-cols-1 gap-4">
+    <div>
+      <mat-form-field
+        appearance="outline"
+        [floatLabel]="'always'"
+        class="w-full"
+      >
+        <mat-label>Usuario</mat-label>
+        <input
+          matInput
+          type="email"
+          placeholder="Email"
+          [formControlName]="'email'"
+        />
+        @if (formLogin.get('email')?.hasError('required')) {
+        <mat-error>Es requerido</mat-error>
+        } @if (formLogin.get('email')?.hasError('email')) {
+        <mat-error>Debe se email</mat-error>
+        }
+      </mat-form-field>
+    </div>
+    <div>
+      <mat-form-field
+        appearance="outline"
+        [floatLabel]="'always'"
+        class="w-full"
+      >
+        <mat-label>Contraseña</mat-label>
+        <input
+          matInput
+          placeholder="Contraseña"
+          type="password"
+          [formControlName]="'password'"
+        />
+        @if (formLogin.get('password')?.hasError('required')) {
+        <mat-error>Es requerido</mat-error>
+        }
+      </mat-form-field>
+    </div>
+    <div>
+      <button
+        mat-stroked-button
+        appearance="outlined"
+        color="primary"
+        class="w-full"
+        (click)="handlerSubmit()"
+      >
+        Iniciar session
+      </button>
+    </div>
+  </div>
+</form>
